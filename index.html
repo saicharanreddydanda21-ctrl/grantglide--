@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030303" />
+    <meta name="description" content="GrantGlide ScholarQuest — a clearer way to find, prepare, and track scholarships." />
+    <title>GrantGlide — ScholarQuest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow glow-one" aria-hidden="true"></div>
+    <div class="ambient-glow glow-two" aria-hidden="true"></div>
+
+    <div class="app-frame">
+      <header class="glass-nav">
+        <button class="brand" type="button" data-tab="dashboard" aria-label="Open ScholarQuest overview">
+          <span class="brand-icon"><i></i><i></i><i></i></span>
+          <span><strong>GrantGlide</strong><small>ScholarQuest</small></span>
+        </button>
+        <nav class="tab-nav" aria-label="ScholarQuest sections">
+          <button class="tab-link active" type="button" data-tab="dashboard">Overview</button>
+          <button class="tab-link" type="button" data-tab="profile">Profile</button>
+          <button class="tab-link" type="button" data-tab="matches">Matches <span class="nav-count">06</span></button>
+          <button class="tab-link" type="button" data-tab="documents">Documents</button>
+          <button class="tab-link" type="button" data-tab="tracker">Tracker</button>
+          <button class="tab-link" type="button" data-tab="tools">Tools</button>
+        </nav>
+        <div class="nav-actions">
+          <button class="language-button" type="button" data-toast="Language support is ready for the next step."><span class="lang-dot"></span>EN <span class="caret">⌄</span></button>
+          <a class="nav-auth-link" id="nav-auth-btn" href="./login.html">Sign In</a>
+          <button class="nav-cta" type="button" data-tab="profile">Build my match <span>↗</span></button>
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+        </div>
+        <div class="mobile-menu">
+          <a class="mobile-auth-link" href="./login.html" id="mobile-auth-btn">Sign In / Register ↗</a>
+          <button type="button" data-tab="dashboard">Overview</button>
+          <button type="button" data-tab="profile">Your profile</button>
+          <button type="button" data-tab="matches">Scholarship matches</button>
+          <button type="button" data-tab="documents">Documents</button>
+          <button type="button" data-tab="tracker">Application tracker</button>
+          <button type="button" data-tab="tools">Support tools</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="tab-panel active" id="panel-dashboard" data-panel="dashboard">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <div class="status-badge"><span class="new-tag">LIVE</span><span>Scholarship match engine is ready</span><b>→</b></div>
+              <p class="eyebrow"><span></span> A clearer path to college funding</p>
+              <h1>Find the grants<br /><span>that fit your story.</span></h1>
+              <p class="hero-description">Turn scattered rules, documents, and deadlines into your next three best moves.</p>
+              <div class="hero-actions"><button class="gradient-button" type="button" data-tab="profile">Build my match <span>↗</span></button><button class="glass-button" type="button" data-tab="matches">Explore matches <span>→</span></button></div>
+              <div class="proof-row"><div class="avatar-stack"><span>SR</span><span>AM</span><span>PK</span><b>+2.8k</b></div><p>students making their<br /><strong>next move</strong> this month</p></div>
+            </div>
+            <div class="hero-visual">
+              <div class="floating-status"><span class="live-dot"></span><strong>Live match</strong><small>Updated just now</small></div>
+              <div class="glass-preview">
+                <div class="preview-top"><span>YOUR SCHOLARQUEST</span><b>•••</b></div>
+                <div class="preview-heading"><div class="preview-avatar">AS</div><div><small>Your match profile</small><h2>Ananya’s next moves</h2></div></div>
+                <div class="preview-score"><div class="score-orb"><strong>96</strong><small>% match</small></div><div><strong>You’re closer than you think.</strong><p>6 grants fit your profile right now.</p></div></div>
+                <div class="preview-checks"><div><span>✓</span> Female · Engineering <b>+28</b></div><div><span>✓</span> BC · Telangana <b>+24</b></div><div><span>✓</span> GPA 8.5 · ₹1.5L income <b>+44</b></div></div>
+                <div class="preview-foot"><span class="mini-pill">PROFILE READY</span><button type="button" data-tab="matches">Open feed ↗</button></div>
+              </div>
+              <div class="deadline-float"><small>EARLIEST DEADLINE</small><strong>12 days</strong><span>to make your move</span></div>
+            </div>
+          </div>
+          <div class="overview-strip">
+            <div><span class="metric-icon purple">✦</span><strong id="match-count">06</strong><small>matched schemes</small></div>
+            <div><span class="metric-icon blue">◷</span><strong>12d</strong><small>to earliest deadline</small></div>
+            <div><span class="metric-icon pink">✓</span><strong>03/05</strong><small>documents ready</small></div>
+            <div class="overview-note"><span>Trusted by the next generation of applicants</span><div class="logo-row"><b>AICTE</b><b>NSP</b><b>ePASS</b><b>Mi</b></div></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-profile" data-panel="profile">
+          <div class="panel-heading"><div><span class="panel-kicker">01 / PROFILE BUILDER</span><h2>Start with the details<br /><em>that matter.</em></h2><p>Six signals. One clearer shortlist. Your answers stay on this device.</p></div><div class="panel-heading-side"><span class="sparkle">✦</span><strong>96%</strong><small>current profile fit</small></div></div>
+          <div class="profile-layout">
+            <div class="profile-card glass-card">
+              <div class="card-heading"><div><span class="micro-label">THE QUICK INTAKE</span><h3>Your eligibility snapshot</h3></div><span class="step-badge">01<span>/03</span></span></div>
+              <form id="profile-form">
+                <div class="field-grid"><label class="field"><span>Category</span><select id="category"><option value="BC">BC — Backward Class</option><option value="SC">SC — Scheduled Caste</option><option value="ST">ST — Scheduled Tribe</option><option value="GEN">General</option></select></label><label class="field"><span>Gender</span><select id="gender"><option value="female">Female</option><option value="male">Male</option><option value="other">Prefer not to say</option></select></label></div>
+                <div class="field-grid"><label class="field"><span>Annual family income</span><div class="prefix-input"><b>₹</b><input id="income" type="number" value="150000" min="0" step="10000" /><small>per year</small></div></label><label class="field"><span>Current GPA</span><div class="suffix-input"><input id="gpa" type="number" value="8.5" min="0" max="10" step="0.1" /><small>/ 10</small></div></label></div>
+                <div class="field-grid"><label class="field"><span>Domicile state</span><select id="state"><option value="Telangana">Telangana</option><option value="Andhra Pradesh">Andhra Pradesh</option><option value="Karnataka">Karnataka</option><option value="Maharashtra">Maharashtra</option><option value="Tamil Nadu">Tamil Nadu</option></select></label><label class="field"><span>Degree / course</span><select id="degree"><option value="Engineering">Engineering / Technology</option><option value="Medicine">Medicine</option><option value="Arts">Arts & Humanities</option><option value="Commerce">Commerce</option></select></label></div>
+                <div class="form-actions"><p><span class="secure-dot"></span> Stored locally on this device</p><div style="display:flex;gap:8px;margin-left:auto;"><button class="glass-button" id="export-data-btn" type="button" title="Export your saved profile & tracker data as JSON">Export Data 📥</button><button class="gradient-button" type="submit">Save & Show matches <span>↗</span></button></div></div>
+              </form>
+            </div>
+            <aside class="profile-aside"><div class="side-stat glass-card"><span class="side-stat-icon">◎</span><strong>30+</strong><p>schemes indexed</p></div><div class="side-stat glass-card"><span class="side-stat-icon blue-icon">✳</span><strong>06</strong><p>rules checked at once</p></div><div class="side-quote glass-card"><span>“</span><p>Built for the student who has ten tabs open and one deadline left.</p><small>— The ScholarQuest brief</small></div></aside>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-matches" data-panel="matches">
+          <div class="panel-heading matches-heading"><div><span class="panel-kicker">02 / MATCH FEED</span><h2>The right grants,<br /><em>not a larger list.</em></h2><p>Based on your current profile, six schemes are worth a closer look.</p></div><div class="match-engine"><span class="engine-dot"></span><small>MATCH ENGINE</small><strong>ON</strong></div></div>
+          <div class="filter-row"><button class="filter-pill active" data-filter="all">All matches <span>06</span></button><button class="filter-pill" data-filter="government">Government <span>03</span></button><button class="filter-pill" data-filter="merit">Merit-based <span>02</span></button><button class="filter-pill" data-filter="women">Women in STEM <span>02</span></button><button class="filter-pill" data-filter="need">Need-based <span>03</span></button></div>
+          <div class="scholarship-grid" id="scholarship-grid"></div>
+          <div class="feed-footer"><span>Match scores update when you change your profile.</span><button class="ghost-link" type="button" data-tab="documents">Inspect a scheme <span>→</span></button></div>
+        </section>
+
+        <section class="tab-panel" id="panel-documents" data-panel="documents">
+          <div class="panel-heading"><div><span class="panel-kicker">03 / DOCUMENTS</span><h2>Make the fine print<br /><em>feel findable.</em></h2><p>Open a scheme, see why it matched, and get your paperwork ready.</p></div><span class="no-guesswork">NO GUESSWORK</span></div>
+          <div class="inspector-layout"><article class="scheme-detail glass-card" id="scheme-detail"></article><aside class="readiness-card glass-card"><div class="card-heading"><div><span class="micro-label">DOCUMENT READINESS</span><h3>Ready when you are</h3></div><span class="readiness-count" id="readiness-count">3/5</span></div><div class="readiness-meter"><span id="readiness-meter-fill"></span></div><p class="readiness-copy" id="readiness-copy">Three core documents are in shape. One renewal needs a nudge.</p><div class="document-list" id="document-list"></div><button class="add-doc-trigger" id="add-new-doc-btn" type="button"><span>+</span> Submit New / Custom Document</button><div class="expiry-alert"><span>!</span><p><strong>Expiry watch</strong><br />Income certificate renews in 24 days.</p><button type="button" data-toast="Renewal reminder saved. We’ll keep this visible.">Remind me</button></div></aside></div>
+        </section>
+
+        <section class="tab-panel" id="panel-tracker" data-panel="tracker">
+          <div class="panel-heading"><div><span class="panel-kicker">04 / APPLICATION TRACKER</span><h2>Your scholarship<br /><em>workbench.</em></h2><p>Save the promising ones. Move the active ones forward.</p></div><div class="tracker-total"><strong>04</strong><span>active threads</span></div></div>
+          <div class="kanban-board" id="kanban-board"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-tools" data-panel="tools">
+          <div class="panel-heading"><div><span class="panel-kicker">05 / SUPPORT TOOLS</span><h2>Small tools for<br /><em>big admin days.</em></h2><p>Get a little more lift when the forms and deadlines pile up.</p></div><span class="tool-mark">✦</span></div>
+          <div class="tools-grid"><article class="tool-card glass-card"><div class="tool-top"><span class="tool-icon calculator-icon">₹</span><span class="mini-pill">ESTIMATOR</span></div><h3>What’s the gap?</h3><p>See how a smart scholarship mix could soften your tuition deficit.</p><div class="calculator-fields"><label><span>Annual tuition</span><div class="prefix-input"><b>₹</b><input id="tuition" type="number" value="180000" /></div></label><label><span>Family contribution</span><div class="prefix-input"><b>₹</b><input id="contribution" type="number" value="60000" /></div></label></div><div class="calculator-result"><span>Estimated gap</span><strong id="gap-result">₹1,20,000</strong><small>Potentially covered by 2 matched schemes</small></div></article><article class="tool-card dark-tool"><div class="tool-top"><span class="tool-icon whatsapp-icon">↗</span><span class="mini-pill pink-pill">SIMULATOR</span></div><h3>Never miss the nudge.</h3><p>Preview a WhatsApp-style reminder for your earliest deadline.</p><div class="phone-message"><div class="message-head"><span class="message-avatar">GG</span><span><strong>GrantGlide</strong><small>today, 9:41 AM</small></span></div><div class="message-bubble">Hey Ananya — <strong>Pragati Scholarship</strong> closes in 12 days. Your documents are 3/5 ready. You’ve got this.</div></div><button class="gradient-button full-button" id="send-alert" type="button">Send a test nudge <span>↗</span></button></article><article class="tool-card glass-card"><div class="tool-top"><span class="tool-icon language-icon">文</span><span class="mini-pill">FOR FAMILIES</span></div><h3>Make it make sense.</h3><p>Switch scheme summaries to a language your whole family can use.</p><div class="language-options"><button class="language-option active" type="button" data-toast="English summaries are active."><span>EN</span> English</button><button class="language-option" type="button" data-toast="Hindi summaries queued for the next view."><span>हि</span> हिन्दी</button><button class="language-option" type="button" data-toast="Telugu summaries queued for the next view."><span>తె</span> తెలుగు</button></div><div class="language-footnote"><span>✦</span> Clearer for you. Easier to share at home.</div></article></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Scholarship Application Modal -->
+    <div class="modal-overlay" id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title">
+      <div class="modal-box">
+        <button class="modal-close" id="apply-modal-close" type="button" aria-label="Close application dialog">✕</button>
+        <div class="modal-head">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="storage-badge" style="background:rgba(124,58,237,0.15);border-color:rgba(167,139,250,0.3);color:#c4b5fd;">Official Intake</span>
+            <span class="live-dot"></span>
+          </div>
+          <h3 id="apply-modal-title">Scholarship Application</h3>
+          <p>Confirm your student details to submit and store this application in your verified tracker.</p>
+        </div>
+
+        <div class="application-summary-card">
+          <strong id="modal-scheme-title">Pragati Scholarship for Girls</strong>
+          <span id="modal-scheme-amount">₹50,000 / year</span>
+          <small id="modal-scheme-body" style="display:block;color:var(--quiet);font-size:10px;margin-top:4px;">AICTE · Government of India</small>
+        </div>
+
+        <form id="scholarship-apply-form">
+          <input type="hidden" id="apply-scheme-id" value="" />
+          <div class="app-field-grid">
+            <div class="app-field">
+              <label for="apply-student-name">Applicant Name</label>
+              <input id="apply-student-name" type="text" required />
+            </div>
+            <div class="app-field">
+              <label for="apply-student-email">Student Email</label>
+              <input id="apply-student-email" type="email" required />
+            </div>
+            <div class="app-field">
+              <label for="apply-roll-no">Roll / Application No.</label>
+              <input id="apply-roll-no" type="text" placeholder="e.g. 2201-EC-089" required />
+            </div>
+            <div class="app-field">
+              <label for="apply-degree">Course / Branch</label>
+              <input id="apply-degree" type="text" required />
+            </div>
+            <div class="app-field">
+              <label for="apply-state">Domicile State</label>
+              <input id="apply-state" type="text" required />
+            </div>
+            <div class="app-field">
+              <label for="apply-category">Category</label>
+              <input id="apply-category" type="text" required />
+            </div>
+          </div>
+
+          <div style="padding:12px;border:1px solid var(--line-soft);border-radius:10px;background:rgba(0,0,0,0.25);margin-bottom:18px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px;">
+              <span>Documents Attached:</span>
+              <strong style="color:#67e8a5;">Income Certificate, Marksheets</strong>
+            </div>
+            <div style="font-size:10px;color:var(--quiet);">
+              Application reference will be generated and saved persistently on this device.
+            </div>
+          </div>
+
+          <button class="gradient-button" id="submit-application-btn" style="width:100%;min-height:44px;" type="submit">
+            Confirm & Store Application <span>↗</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Document Submission & Upload Modal -->
+    <div class="modal-overlay" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+      <div class="modal-box">
+        <button class="modal-close" id="doc-modal-close" type="button" aria-label="Close dialog">✕</button>
+        <div class="modal-head">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="storage-badge" style="background:rgba(124,58,237,0.15);border-color:rgba(167,139,250,0.3);color:#c4b5fd;">Document Vault</span>
+            <span class="live-dot"></span>
+          </div>
+          <h3 id="doc-modal-title">Submit Document</h3>
+          <p>Upload your official student certificate or paperwork. Submissions are stored securely on this device.</p>
+        </div>
+
+        <form id="doc-submit-form">
+          <input type="hidden" id="doc-scheme-id" value="" />
+          <input type="hidden" id="doc-key-input" value="" />
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="doc-name-input" style="display:block;color:var(--muted);font-size:10px;font-weight:600;margin-bottom:6px;text-transform:uppercase;">Document Name</label>
+            <input class="input-field" id="doc-name-input" type="text" placeholder="e.g. Income Certificate, Marksheets..." required />
+          </div>
+
+          <div class="upload-dropzone" id="doc-dropzone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p id="dropzone-text">Click to browse or drop file here</p>
+            <small>Supports PDF, PNG, JPG, DOCX (Max 10MB)</small>
+            <input type="file" id="doc-file-input" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" style="display:none;" />
+          </div>
+
+          <div class="app-field-grid">
+            <div class="app-field">
+              <label for="doc-cert-no">Certificate / Ref No. (Optional)</label>
+              <input id="doc-cert-no" type="text" placeholder="e.g. TS/2026/8492" />
+            </div>
+            <div class="app-field">
+              <label for="doc-validity">Issued / Valid Year</label>
+              <input id="doc-validity" type="text" value="2026 - 2027" />
+            </div>
+          </div>
+
+          <button class="gradient-button" id="save-doc-btn" style="width:100%;min-height:44px;" type="submit">
+            Submit & Store Document <span>✓</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span>✦</span><p>Saved</p></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

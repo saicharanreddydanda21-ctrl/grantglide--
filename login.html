@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030303" />
+    <meta name="description" content="GrantGlide ScholarQuest — Login & Account Access for Students" />
+    <title>Sign In — GrantGlide ScholarQuest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./login.css" />
+  </head>
+  <body>
+    <!-- Background Canvas & Ambient Glows -->
+    <canvas id="canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow glow-one" aria-hidden="true"></div>
+    <div class="ambient-glow glow-two" aria-hidden="true"></div>
+    <div class="ambient-glow glow-three" aria-hidden="true"></div>
+
+    <div class="login-frame">
+      <!-- Top Navigation -->
+      <header class="auth-nav">
+        <a class="brand" href="./index.html" aria-label="GrantGlide ScholarQuest Home">
+          <span class="brand-icon"><i></i><i></i><i></i></span>
+          <span><strong>GrantGlide</strong><small>ScholarQuest</small></span>
+        </a>
+        <div class="nav-actions">
+          <button class="storage-nav-btn" id="open-storage-modal" type="button" aria-label="Open user data storage settings">
+            <span class="storage-icon">💾</span> Data Options
+          </button>
+          <a class="back-link" href="./index.html">
+            <span>←</span> Back to Dashboard
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Auth Content -->
+      <main class="auth-container">
+        <!-- Left Side: Value Proposition -->
+        <section class="auth-story">
+          <div class="story-pill">
+            <span class="live-dot"></span>
+            <span>Scholarship Access Engine 2.0</span>
+          </div>
+
+          <h1 class="story-title">
+            One student ID.<br />
+            <span>Infinite possibilities.</span>
+          </h1>
+
+          <p class="story-description">
+            Sign in to track verified government schemes, calculate tuition gap offsets, and receive automated deadline nudges tailored to your profile.
+          </p>
+
+          <div class="features-list">
+            <div class="feature-item">
+              <span class="feature-icon">✓</span>
+              <span><strong>Instant fit score:</strong> Match across 30+ national, state & merit scholarships.</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">✓</span>
+              <span><strong>Document vault:</strong> Keep income certificates, marksheets, and renewals on schedule.</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">✓</span>
+              <span><strong>Private by design:</strong> Your academic and financial data remains protected.</span>
+            </div>
+          </div>
+
+          <div class="story-card">
+            <div class="student-avatar">AS</div>
+            <div class="student-info">
+              <p>“GrantGlide saved me from missing the Pragati deadline by 2 days. The readiness checklist is a lifesaver.”</p>
+              <small>— Ananya Sharma, B.Tech CSE (Telangana)</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Side: Auth Box -->
+        <section class="auth-box-wrapper">
+          <div class="glass-card">
+            <!-- Quick Demo Banner -->
+            <div class="demo-banner">
+              <span>Quick demo: <strong>Ananya Sharma</strong></span>
+              <button class="demo-btn" id="quick-demo-btn" type="button">1-Click Fill & Sign In</button>
+            </div>
+
+            <!-- Tabs: Sign In / Create Account -->
+            <div class="auth-tabs" role="tablist">
+              <button class="auth-tab-btn active" data-tab="signin" type="button" role="tab" aria-selected="true">
+                Sign In
+              </button>
+              <button class="auth-tab-btn" data-tab="signup" type="button" role="tab" aria-selected="false">
+                Create Account
+              </button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form class="auth-form active" id="signin-form" novalidate>
+              <div class="form-group">
+                <label for="signin-email">Student Email / Roll No.</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <input
+                    class="input-field"
+                    id="signin-email"
+                    type="email"
+                    placeholder="student@college.edu or 2201..."
+                    required
+                    autocomplete="username"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signin-password">Password</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </span>
+                  <input
+                    class="input-field"
+                    id="signin-password"
+                    type="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                  />
+                  <button class="toggle-password" type="button" data-target="signin-password" aria-label="Toggle password visibility">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="remember-me" checked />
+                  <span>Remember me</span>
+                </label>
+                <button class="link-btn" id="forgot-password-link" type="button">Forgot password?</button>
+              </div>
+
+              <div class="form-row" style="margin-top: -6px;">
+                <label class="checkbox-label" title="Store profile and session data on this device">
+                  <input type="checkbox" id="store-user-data-signin" checked />
+                  <span>Store user data locally</span>
+                </label>
+                <button class="link-btn" id="manage-data-link-signin" type="button">Storage options</button>
+              </div>
+
+              <button class="submit-btn" id="signin-submit" type="submit">
+                <span class="btn-text">Sign In to ScholarQuest <span>↗</span></span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="auth-separator">or continue with</div>
+
+              <div class="social-buttons">
+                <button class="social-btn" type="button" data-provider="Google">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/>
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                    <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12.3 0 15.2s.7 5.5 1.9 7.9l3.7-2.9z"/>
+                    <path fill="#34A853" d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 17c1.8 3.7 5.6 6.5 10.1 6.5z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+
+                <button class="social-btn" type="button" data-provider="DigiLocker / NSP">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <span>DigiLocker / NSP</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form class="auth-form" id="signup-form" novalidate>
+              <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </span>
+                  <input
+                    class="input-field"
+                    id="signup-name"
+                    type="text"
+                    placeholder="e.g. Ananya Sharma"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-email">Student Email</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <input
+                    class="input-field"
+                    id="signup-email"
+                    type="email"
+                    placeholder="name@student.college.edu"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-degree">Degree & Stream</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                  </span>
+                  <select class="select-field" id="signup-degree">
+                    <option value="Engineering">Engineering / Technology</option>
+                    <option value="Medicine">Medicine & Health Sciences</option>
+                    <option value="Arts">Arts & Humanities</option>
+                    <option value="Commerce">Commerce & Management</option>
+                    <option value="Pure Sciences">Pure Sciences</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-password">Create Password</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </span>
+                  <input
+                    class="input-field"
+                    id="signup-password"
+                    type="password"
+                    placeholder="Min. 8 characters"
+                    required
+                    autocomplete="new-password"
+                  />
+                  <button class="toggle-password" type="button" data-target="signup-password" aria-label="Toggle password visibility">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+                <div class="password-strength">
+                  <div class="strength-bars">
+                    <span class="strength-bar"></span>
+                    <span class="strength-bar"></span>
+                    <span class="strength-bar"></span>
+                    <span class="strength-bar"></span>
+                  </div>
+                  <div class="strength-text">
+                    <span id="strength-label">Password strength</span>
+                    <span>Use 8+ chars & symbols</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-confirm-password">Confirm Password</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </span>
+                  <input
+                    class="input-field"
+                    id="signup-confirm-password"
+                    type="password"
+                    placeholder="Re-enter password"
+                    required
+                    autocomplete="new-password"
+                  />
+                  <button class="toggle-password" type="button" data-target="signup-confirm-password" aria-label="Toggle password visibility">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <label class="checkbox-label" style="margin-top: 4px;">
+                <input type="checkbox" id="store-user-data-signup" checked />
+                <span>Store account & profile data on this device</span>
+              </label>
+
+              <label class="checkbox-label" style="margin-top: 2px;">
+                <input type="checkbox" id="signup-terms" checked />
+                <span>I agree to ScholarQuest's <a href="#" class="link-btn">Terms</a> & <a href="#" class="link-btn">Privacy Policy</a></span>
+              </label>
+
+              <button class="submit-btn" id="signup-submit" type="submit">
+                <span class="btn-text">Create ScholarQuest Account <span>↗</span></span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <p class="terms-notice">
+              Protected by GrantGlide security · Verified against official NSP & ePASS guidelines.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- User Data Storage Modal -->
+    <div class="modal-overlay" id="storage-modal" role="dialog" aria-modal="true" aria-labelledby="storage-modal-title">
+      <div class="modal-box">
+        <button class="modal-close" id="storage-modal-close" type="button" aria-label="Close dialog">✕</button>
+        <div class="modal-head">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <h3 id="storage-modal-title" style="margin: 0;">User Data Storage</h3>
+            <span class="storage-badge" id="storage-status-badge"><span class="live-dot"></span> Active</span>
+          </div>
+          <p>Control how your scholarship credentials, matches, and application documents are stored on this device.</p>
+        </div>
+
+        <div class="storage-option-row">
+          <div class="storage-option-info">
+            <strong>Save Data to Local Device</strong>
+            <small>Keeps profile, documents, and bookmarks in browser localStorage</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enable-storage-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="data-summary-box">
+          <div class="data-summary-item">
+            <span>Saved Accounts:</span>
+            <strong id="summary-accounts-count">1 account</strong>
+          </div>
+          <div class="data-summary-item">
+            <span>Active Session:</span>
+            <strong id="summary-active-session">None</strong>
+          </div>
+          <div class="data-summary-item">
+            <span>Document & Match State:</span>
+            <strong id="summary-storage-size">Sync Ready</strong>
+          </div>
+        </div>
+
+        <div class="storage-actions-grid">
+          <button class="storage-action-btn" id="export-user-data-btn" type="button">
+            <span>📥</span> Export Data (JSON)
+          </button>
+          <button class="storage-action-btn" id="import-user-data-btn" type="button">
+            <span>📤</span> Import Data (JSON)
+          </button>
+          <input type="file" id="import-file-input" accept=".json" style="display: none;" />
+          <button class="storage-action-btn danger-action" id="clear-user-data-btn" type="button">
+            <span>🗑</span> Clear All Stored Data
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close dialog">✕</button>
+        <div class="modal-head">
+          <h3 id="modal-title">Reset your password</h3>
+          <p>Enter your student email and we’ll send you a secure verification link to regain access.</p>
+        </div>
+        <form id="forgot-form">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="forgot-email">Student Email</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <input
+                class="input-field"
+                id="forgot-email"
+                type="email"
+                placeholder="name@college.edu"
+                required
+              />
+            </div>
+          </div>
+          <button class="submit-btn" id="forgot-submit" type="submit">
+            Send Reset Instructions <span>↗</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-icon">✦</span>
+      <p>Notification message</p>
+    </div>
+
+    <script type="module" src="./login.js"></script>
+  </body>
+</html>
